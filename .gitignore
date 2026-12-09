@@ -9,3 +9,4 @@ tools/catalog/credentials*
 *.jks
 *.keystore
 keystore.properties
+*.apk
