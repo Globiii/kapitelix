@@ -24,4 +24,5 @@ It takes about 10 minutes (MusicBrainz allows 1 request/second) and reuses a cac
 ## Before the repo goes public
 - Publish this branch's history only. The old `main` branch contains the Spotify-derived catalog, so do not make that
   repo public. Create a new repo and push this branch to its `main`.
-- Pick a license (without one, others may not legally reuse the code).
+- License is MIT (`LICENSE`).
+- Commit with the GitHub no-reply address (`<id>+<user>@users.noreply.github.com`), or your real email becomes public.

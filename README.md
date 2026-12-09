@@ -69,3 +69,6 @@ The catalog has no Spotify track ids, so auto-tick matches by series, episode nu
 `tools/catalog/compare_catalogs.py` compares two catalogs.
 
 Background updates are off until `catalogUrl` in `gradle.properties` points at a public https `catalog.json`.
+
+## License
+MIT, see `LICENSE`. This covers the code; names and trademarks of the audio-drama series belong to their owners.
