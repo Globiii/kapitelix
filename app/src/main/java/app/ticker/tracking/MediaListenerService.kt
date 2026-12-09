@@ -34,7 +34,7 @@ class MediaListenerService : NotificationListenerService() {
     private val component by lazy { ComponentName(this, MediaListenerService::class.java) }
     // Keyed by package, not by session token: on the test phone token equality failed and every update re-registered
     // all callbacks (14 times in one session). shortcut: two sessions of one app are treated as one, the most recent wins.
-    private val watched = mutableMapOf<String, Pair<MediaController, MediaController.Callback>>()
+    private val watched = mutableMapOf<String, Pair<MediaController, Callback>>()
 
     private val sessionsListener = MediaSessionManager.OnActiveSessionsChangedListener { update(it.orEmpty()) }
 
@@ -55,8 +55,9 @@ class MediaListenerService : NotificationListenerService() {
         manager.addOnActiveSessionsChangedListener(sessionsListener, component)
         update(manager.getActiveSessions(component))
         flushJob = scope.launch {
-            while (isActive) { // save every 15 s, and exactly when a part crosses the threshold
-                delay((tracker.msUntilNextCompletion()?.plus(300) ?: 15_000).coerceIn(1_000, 15_000))
+            while (isActive) { // save every 5 s, and exactly when a part crosses the threshold
+                delay((tracker.msUntilNextCompletion()?.plus(300) ?: 5_000).coerceIn(1_000, 5_000))
+                poll()
                 tracker.flush()
             }
         }
@@ -76,17 +77,30 @@ class MediaListenerService : NotificationListenerService() {
         super.onDestroy()
     }
 
+    /**
+     * Callbacks alone are not enough: players restart their session (new token) and some phones drop or delay callbacks,
+     * which left a part "paused" or the old track "playing". So re-read the live sessions and re-feed their current
+     * metadata and state; the callbacks ignore repeats.
+     */
+    private fun poll() {
+        update(manager.getActiveSessions(component))
+        watched.values.forEach { (c, cb) -> c.metadata?.let(cb::onMetadataChanged); c.playbackState?.let(cb::onPlaybackStateChanged) }
+    }
+
     private fun update(controllers: List<MediaController>) {
         val current = controllers.distinctBy { it.packageName }.associateBy { it.packageName }
         (watched.keys - current.keys).forEach { pkg ->
             watched.remove(pkg)?.let { (c, cb) -> c.unregisterCallback(cb); tracker.ended(pkg) }
         }
         for ((pkg, c) in current) {
-            if (pkg in watched) continue
-            val cb = Callback(pkg)
+            val old = watched[pkg]
+            if (old != null && old.first.sessionToken == c.sessionToken) continue
+            // Same callback object on a renewed session, so its repeat filter (lastTrack/lastState) survives.
+            val cb = old?.second ?: Callback(pkg)
+            old?.first?.unregisterCallback(cb)
             c.registerCallback(cb)
             watched[pkg] = c to cb
-            MediaLog.add("session ${c.packageName}")
+            if (old == null) MediaLog.add("session ${c.packageName}") // a renewal stays silent: the token check may be flaky on some phones
             ui.edit().putStringSet("seenPlayers", (ui.getStringSet("seenPlayers", emptySet())!! + pkg).toSet()).apply()
             c.metadata?.let(cb::onMetadataChanged)
             c.playbackState?.let(cb::onPlaybackStateChanged)
