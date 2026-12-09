@@ -26,3 +26,8 @@ It takes about 10 minutes (MusicBrainz allows 1 request/second) and reuses a cac
   repo public. Create a new repo and push this branch to its `main`.
 - License is MIT (`LICENSE`).
 - Commit with the GitHub no-reply address (`<id>+<user>@users.noreply.github.com`), or your real email becomes public.
+
+## Google Play
+- `./gradlew :app:bundleRelease` builds `app/build/outputs/bundle/release/app-release.aab`, signed with the release key (upload this one; enrol in Play App Signing).
+- Privacy policy URL: https://globiii.github.io/kapitelix/ (source: `docs/index.html`, served by GitHub Pages from `/docs` on `main`).
+- Target SDK is 36; Robolectric tests are pinned to SDK 35 in `app/src/test/resources/robolectric.properties`.
