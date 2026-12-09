@@ -1,0 +1,5 @@
+{
+  "_comment": "Spotify album ids. allow = force-keep (e.g. an episode the patterns reject), deny = force-drop.",
+  "allow": [],
+  "deny": []
+}

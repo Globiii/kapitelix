@@ -1,0 +1,35 @@
+[
+ {
+  "id": "drei-fragezeichen",
+  "name": "Die drei ???",
+  "artistNames": [
+   "Die drei ???",
+   "Die drei Fragezeichen"
+  ],
+  "mbArtistId": "e028fab5-39ae-4ed9-b8c2-c4344d88b171",
+  "mbTitle": "^Die drei \\?\\?\\? (\\d{1,3}):\\s*(.+)$"
+ },
+ {
+  "id": "tkkg",
+  "name": "TKKG",
+  "artistNames": [
+   "TKKG"
+  ],
+  "sources": [
+   "TKKG",
+   "TKKG Retro-Archiv"
+  ],
+  "mbArtistId": "d3d9bc09-f1c1-49bc-94e0-e7897f60f4c3",
+  "mbTitle": "^TKKG (\\d{1,3}):\\s*(.+)$"
+ },
+ {
+  "id": "drei-ausrufezeichen",
+  "name": "Die drei !!!",
+  "artistNames": [
+   "Die drei !!!",
+   "Die drei Ausrufezeichen"
+  ],
+  "mbArtistId": "2167935f-196b-42ce-9708-52d5731f2650",
+  "mbTitle": "^Die drei !!! (?:Fall )?(\\d{1,3}):\\s*(.+)$"
+ }
+]

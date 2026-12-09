@@ -1,0 +1,113 @@
+{
+ "_note": "SYNTHETIC sample (placeholder ids/titles/durations) showing the format only; not Spotify data.",
+ "schemaVersion": 1,
+ "generatedAt": "2000-01-01T00:00:00+00:00",
+ "series": [
+  {
+   "id": "drei-fragezeichen",
+   "name": "Die drei ???",
+   "artistNames": [
+    "Die drei ???",
+    "Die drei Fragezeichen"
+   ]
+  }
+ ],
+ "episodes": [
+  {
+   "seriesId": "drei-fragezeichen",
+   "number": 1,
+   "title": "und der Super-Papagei",
+   "releaseDate": "1979-01-01",
+   "spotifyAlbumId": "SAMPLE_ALBUM_1",
+   "musicbrainzId": null,
+   "coverUrl": null,
+   "totalDurationMs": 1806000,
+   "parts": [
+    {
+     "index": 1,
+     "title": "Placeholder part 1",
+     "durationMs": 601000,
+     "spotifyTrackId": "SAMPLE_TRACK_1_1"
+    },
+    {
+     "index": 2,
+     "title": "Placeholder part 2",
+     "durationMs": 602000,
+     "spotifyTrackId": "SAMPLE_TRACK_1_2"
+    },
+    {
+     "index": 3,
+     "title": "Placeholder part 3",
+     "durationMs": 603000,
+     "spotifyTrackId": "SAMPLE_TRACK_1_3"
+    }
+   ]
+  },
+  {
+   "seriesId": "drei-fragezeichen",
+   "number": 2,
+   "title": "und die Geisterinsel",
+   "releaseDate": "1979-01-01",
+   "spotifyAlbumId": "SAMPLE_ALBUM_2",
+   "musicbrainzId": null,
+   "coverUrl": null,
+   "totalDurationMs": 2410000,
+   "parts": [
+    {
+     "index": 1,
+     "title": "Placeholder part 1",
+     "durationMs": 601000,
+     "spotifyTrackId": "SAMPLE_TRACK_2_1"
+    },
+    {
+     "index": 2,
+     "title": "Placeholder part 2",
+     "durationMs": 602000,
+     "spotifyTrackId": "SAMPLE_TRACK_2_2"
+    },
+    {
+     "index": 3,
+     "title": "Placeholder part 3",
+     "durationMs": 603000,
+     "spotifyTrackId": "SAMPLE_TRACK_2_3"
+    },
+    {
+     "index": 4,
+     "title": "Placeholder part 4",
+     "durationMs": 604000,
+     "spotifyTrackId": "SAMPLE_TRACK_2_4"
+    }
+   ]
+  },
+  {
+   "seriesId": "drei-fragezeichen",
+   "number": 3,
+   "title": "und der unheimliche Drache",
+   "releaseDate": "1979-01-01",
+   "spotifyAlbumId": "SAMPLE_ALBUM_3",
+   "musicbrainzId": null,
+   "coverUrl": null,
+   "totalDurationMs": 1806000,
+   "parts": [
+    {
+     "index": 1,
+     "title": "Placeholder part 1",
+     "durationMs": 601000,
+     "spotifyTrackId": "SAMPLE_TRACK_3_1"
+    },
+    {
+     "index": 2,
+     "title": "Placeholder part 2",
+     "durationMs": 602000,
+     "spotifyTrackId": "SAMPLE_TRACK_3_2"
+    },
+    {
+     "index": 3,
+     "title": "Placeholder part 3",
+     "durationMs": 603000,
+     "spotifyTrackId": "SAMPLE_TRACK_3_3"
+    }
+   ]
+  }
+ ]
+}
