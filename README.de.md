@@ -90,6 +90,12 @@ Glockensymbol (**Zu prüfen**), statt stillschweigend abgehakt zu werden.
 - Erkannt werden nur Apps, die eine Mediensitzung bereitstellen. Manche Handyhersteller beenden Hintergrund-Apps.
 - Bisher nur auf einem Samsung-Handy getestet.
 
+## Feedback
+Problem gefunden oder du willst beim Testen helfen? [Eröffne ein Issue](../../issues/new/choose) (Deutsch oder
+Englisch). Bitte gib dein Handy und die Android-Version, die Player-App sowie Serie, Folge und Teil an. Ist ein Teil
+unter **Zu prüfen** gelandet, kopiere die Zeilen „Gespielt“ und „Vermutlich“: Sie zeigen genau, was die App gesehen
+und was sie vermutet hat.
+
 ## Hinweis
 Kapitelix ist ein inoffizielles Fanprojekt. Es steht in keiner Verbindung zu den Verlagen oder Rechteinhabern von
 *Die drei ???*, *TKKG* oder *Die drei !!!* oder zu Spotify und wird von ihnen nicht unterstützt. Alle Namen sind

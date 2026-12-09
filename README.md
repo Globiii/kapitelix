@@ -85,6 +85,11 @@ instead of being ticked silently.
 - Only apps that publish a media session are detected. Some phone makers kill background apps.
 - Tested on one Samsung phone so far.
 
+## Feedback
+Found a problem or want to help test? [Open an issue](../../issues/new/choose) (German or English). Please include your
+phone and Android version, the player app, and which series, episode and part it was about. If a part ended up in the
+**Zu prüfen** list, paste its "Gespielt" and "Vermutlich" lines: they show exactly what the app saw and what it guessed.
+
 ## Disclaimer
 Kapitelix is an unofficial fan project. It is not affiliated with or endorsed by the publishers or rights holders of
 *Die drei ???*, *TKKG* or *Die drei !!!*, or by Spotify. All names are trademarks of their owners. The app contains
