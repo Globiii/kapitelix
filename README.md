@@ -1,5 +1,7 @@
 # Kapitelix
 
+**English** · [Deutsch](README.de.md)
+
 Keep track of which parts of your German audio-drama series you have heard: **Die drei ???**, **TKKG** and
 **Die drei !!!**. Tick parts off by hand, or let Kapitelix do it automatically while you listen in Spotify or any
 other player app.
@@ -17,20 +19,68 @@ other player app.
 - Export and import your progress as a file. Light and dark theme. The app is in German.
 
 ## Install
-1. Download `kapitelix-1.0.1.apk` from the [latest release](../../releases/latest) and open it. Android asks you to
-   allow installs from this source.
-2. For automatic tick-off, open the app, follow the setup screen and turn on notification access. On Android 13 and
-   newer, Android may grey the switch out for apps installed from outside the Play Store: open the app's info page, tap
-   the three dots and choose **Allow restricted settings**, then try again.
-3. Optional but recommended: set the app's battery usage to **Unrestricted**, otherwise some phones stop it in the
-   background.
+Kapitelix is not on the Play Store, so you install the APK file yourself. It takes about five minutes.
+Requires Android 8.0 or newer. The app itself is in German, so its labels are given in German below.
 
-Requires Android 8.0 or newer. There are no automatic updates: download a newer APK and install it over the old one
-(your progress stays).
+### 1. Download the APK
+1. On your phone, open the [latest release](../../releases/latest).
+2. Under **Assets**, tap `kapitelix-1.0.1.apk`. If your browser warns that this type of file can be harmful, tap
+   **Download anyway**: that warning appears for every APK.
+
+### 2. Allow the install
+1. Open the downloaded file (from the browser's download list or the **Files / Downloads** app).
+2. Android says it blocks installs from this source. Tap **Settings**, switch on **Allow from this source** for your
+   browser (or file manager), and go back.
+3. Tap **Install**. If Google Play Protect shows "Unknown app" or "Blocked", tap **More details**, then
+   **Install anyway**. This happens because the app is not from the Play Store.
+4. Tap **Open**.
+
+Optional: to check that the file is genuine, its signing certificate has this SHA-256 fingerprint
+(`apksigner verify --print-certs kapitelix-1.0.1.apk`):
+
+    a4a143b1f03c71c1df25008ab9edce20ae07849cb6dd3e3bed99be01af1aa1d3
+
+### 3. Turn on automatic tick-off (optional)
+Without this step you can still tick parts by hand. With it, Kapitelix ticks parts while you listen.
+1. In the app, follow the setup screen and tap **Benachrichtigungszugriff öffnen** (open notification access). (You can find it again under
+   **Einstellungen** in the app.)
+2. Switch on **Kapitelix** in the list and confirm.
+3. If the switch is greyed out or Android says "Restricted setting" (Android 13 and newer): leave the screen, open
+   **Settings → Apps → Kapitelix**, tap the three dots (⋮) at the top right, choose **Allow restricted settings**,
+   confirm with your PIN or fingerprint, then repeat step 2.
+4. Back in the app, the status should now read **AN** (on).
+
+Kapitelix only reads title, artist, album and length of what is playing and compares them with its own catalog on your
+phone. It never reads your notifications and sends nothing anywhere.
+
+### 4. Keep it running in the background
+Some phones stop background apps to save battery, which makes ticks go missing.
+1. In the app, tap **Akku-Einstellungen öffnen** (open battery settings) and set Kapitelix to **Unrestricted** / **Not restricted**
+   (or **Settings → Apps → Kapitelix → Battery → Unrestricted**).
+2. Samsung: also open **Settings → Battery → Background usage limits** and make sure Kapitelix is not in
+   **Sleeping apps** or **Deep sleeping apps**. Xiaomi, Oppo, OnePlus, Huawei: allow **Autostart** / **Background
+   activity** for Kapitelix in the system settings.
+
+### 5. Try it
+Play any part of a supported series in Spotify (or another player) and keep listening. After 70% of the part
+(adjustable in the settings) it gets ticked in the episode. Uncertain matches go to the bell icon (**Zu prüfen**)
+instead of being ticked silently.
+
+### Updating and uninstalling
+- **Update:** there are no automatic updates. Download the new APK from the releases page and install it over the old
+  one; your progress stays. Use **Einstellungen → Exportieren** first if you want a backup.
+- **Uninstall:** long-press the icon, then **Uninstall**. This deletes your progress, so export it first.
+
+### Troubleshooting
+- *Nothing gets ticked:* check that notification access is on, that the battery setting is not restricted, and that
+  your player shows a media notification while playing.
+- *"App not installed":* an older copy signed differently is installed. Uninstall it first (this deletes its progress).
+- *Install blocked by Play Protect:* tap **More details → Install anyway**, or switch off scanning once in
+  Play Store → profile → Play Protect.
 
 ## Known limits
 - Automatic tick-off matches by series, episode, part title and length, because the catalog has no Spotify track ids.
-  In tests about 90% of parts tick automatically, a few percent land in the **Needs review** list, and about 7% (some
+  In tests about 90% of parts tick automatically, a few percent land in the **Zu prüfen** (to review) list, and about 7% (some
   recent Die drei !!! episodes, for example) are laid out differently by your player than in the catalog, so tick them by hand.
 - Only apps that publish a media session are detected. Some phone makers kill background apps.
 - Tested on one Samsung phone so far.
@@ -51,9 +101,6 @@ JDK 17 and the Android SDK (platform 35) are required.
     ./gradlew :app:installDebug      # install on a connected phone or emulator
     ./gradlew :app:testDebugUnitTest # unit tests
     ./gradlew :app:assembleRelease   # signed release APK, see RELEASING.md
-
-## Rename the app
-Edit `appName` (launcher label) and `appId` (install identity) in `gradle.properties`. Kotlin packages stay `app.ticker`. Changing `appId` makes Android treat it as a different app.
 
 ## Catalog
 `app/src/main/assets/catalog.json` is bundled and imported on first launch. It is built from MusicBrainz only
