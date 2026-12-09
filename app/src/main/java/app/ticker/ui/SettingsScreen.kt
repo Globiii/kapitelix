@@ -83,7 +83,7 @@ fun SettingsScreen(app: TickerApp, theme: ThemeMode, onTheme: (ThemeMode) -> Uni
                     Text("Zugriff auf Benachrichtigungen", Modifier.weight(1f))
                     StatusPill(listenerOn)
                 }
-                OutlinedButton({ ctx.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }) { Text("Benachrichtigungszugriff öffnen") }
+                NotificationAccessButton(outlined = true)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("Teile automatisch abhaken", Modifier.weight(1f))
                     Switch(autoTrack, { autoTrack = it; ui.edit().putBoolean("autoTrack", it).apply() })

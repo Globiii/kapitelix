@@ -41,7 +41,7 @@ fun OnboardingScreen(ui: SharedPreferences, onDone: () -> Unit) {
             }
             SectionCard("1  Zugriff auf Benachrichtigungen") {
                 StatusPill(listenerOn)
-                Button({ ctx.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }) { Text("Benachrichtigungszugriff öffnen") }
+                NotificationAccessButton()
                 Text("Wenn Android den Schalter ausgraut, öffne die App-Info, tippe auf ⋮ und wähle „Eingeschränkte Einstellungen zulassen“.", style = MaterialTheme.typography.bodySmall)
             }
             SectionCard("2  Im Hintergrund aktiv lassen") {

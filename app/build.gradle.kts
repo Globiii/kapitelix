@@ -10,15 +10,15 @@ plugins {
 
 android {
     namespace = "app.ticker"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = project.property("appId") as String
         resValue("string", "app_name", project.property("appName") as String)
         minSdk = 26
-        targetSdk = 35
-        versionCode = 3
-        versionName = "1.0.2"
+        targetSdk = 36
+        versionCode = 4
+        versionName = "1.0.3"
         // Static URL of a published catalog.json; empty disables background updates. Set with -PcatalogUrl=https://...
         buildConfigField("String", "CATALOG_URL", "\"${project.property("catalogUrl")}\"")
     }
