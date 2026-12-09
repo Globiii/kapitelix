@@ -60,6 +60,9 @@ Some phones stop background apps to save battery, which makes ticks go missing.
 2. Samsung: also open **Settings → Battery → Background usage limits** and make sure Kapitelix is not in
    **Sleeping apps** or **Deep sleeping apps**. Xiaomi, Oppo, OnePlus, Huawei: allow **Autostart** / **Background
    activity** for Kapitelix in the system settings.
+   Honor / Huawei (MagicOS): battery settings alone are not enough. Open **Settings → Apps → App launch**, switch
+   Kapitelix **and your player (e.g. Spotify)** to **Manage manually**, and turn on **Auto-launch**, **Secondary launch**
+   and **Run in background**. Names vary a little between versions.
 
 ### 5. Try it
 Play any part of a supported series in Spotify (or another player) and keep listening. After 70% of the part

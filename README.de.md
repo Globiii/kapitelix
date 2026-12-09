@@ -61,6 +61,9 @@ Manche Handys beenden Hintergrund-Apps, um Akku zu sparen, wodurch Haken ausblei
 2. Samsung: Öffne zusätzlich **Einstellungen → Akku → Hintergrundnutzungsgrenzen** und stelle sicher, dass Kapitelix
    nicht unter **Schlafende Apps** oder **Tief schlafende Apps** steht. Xiaomi, Oppo, OnePlus, Huawei: Erlaube
    **Autostart** / **Hintergrundaktivität** für Kapitelix in den Systemeinstellungen.
+   Honor / Huawei (MagicOS): Die Akku-Einstellungen allein reichen nicht. Öffne **Einstellungen → Apps → App-Start**,
+   stelle Kapitelix **und deinen Player (z. B. Spotify)** auf **Manuell verwalten** und schalte **Autostart**,
+   **Sekundärstart** und **Im Hintergrund ausführen** ein. Die Bezeichnungen unterscheiden sich je nach Version leicht.
 
 ### 5. Ausprobieren
 Spiele einen Teil einer unterstützten Serie in Spotify (oder einem anderen Player) ab und höre weiter. Nach 70 %

@@ -55,7 +55,11 @@ class MediaListenerService : NotificationListenerService() {
         manager.addOnActiveSessionsChangedListener(sessionsListener, component)
         update(manager.getActiveSessions(component))
         flushJob = scope.launch {
-            while (isActive) { // save every 5 s, and exactly when a part crosses the threshold
+            var last = SystemClock.elapsedRealtime()
+            while (isActive) {
+                val now = SystemClock.elapsedRealtime()
+                if (now - last > 20_000) MediaLog.add("app was suspended by the system for ${(now - last) / 1000}s") // proves background freezing
+                last = now // save every 5 s, and exactly when a part crosses the threshold
                 delay((tracker.msUntilNextCompletion()?.plus(300) ?: 5_000).coerceIn(1_000, 5_000))
                 poll()
                 tracker.flush()
@@ -88,7 +92,8 @@ class MediaListenerService : NotificationListenerService() {
     }
 
     private fun update(controllers: List<MediaController>) {
-        val current = controllers.distinctBy { it.packageName }.associateBy { it.packageName }
+        // A player can expose several sessions (Android 16 phones do): follow the one that is playing, else the first.
+        val current = controllers.groupBy { it.packageName }.mapValues { (_, l) -> l.firstOrNull { it.playbackState?.state == PlaybackState.STATE_PLAYING } ?: l.first() }
         (watched.keys - current.keys).forEach { pkg ->
             watched.remove(pkg)?.let { (c, cb) -> c.unregisterCallback(cb); tracker.ended(pkg) }
         }
