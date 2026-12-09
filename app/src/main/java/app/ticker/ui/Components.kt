@@ -39,7 +39,7 @@ fun SectionCard(title: String, modifier: Modifier = Modifier, content: @Composab
 }
 
 @Composable
-fun StatusPill(on: Boolean, onText: String = "ON", offText: String = "OFF") {
+fun StatusPill(on: Boolean, onText: String = "AN", offText: String = "AUS") {
     val c = MaterialTheme.colorScheme
     Surface(shape = CircleShape, color = if (on) c.tertiaryContainer else c.surfaceContainerHigh) {
         Text(

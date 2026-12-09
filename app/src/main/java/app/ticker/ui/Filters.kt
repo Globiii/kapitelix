@@ -3,8 +3,8 @@ package app.ticker.ui
 import app.ticker.data.entity.EpisodeProgress
 import app.ticker.data.entity.EpisodeStatus
 
-enum class StatusFilter(val label: String) { ALL("All"), NOT_STARTED("Not started"), IN_PROGRESS("In progress"), COMPLETED("Completed") }
-enum class SortOrder(val label: String) { NUMBER("Number"), DATE("Newest") }
+enum class StatusFilter(val label: String) { ALL("Alle"), NOT_STARTED("Nicht begonnen"), IN_PROGRESS("Angefangen"), COMPLETED("Abgeschlossen") }
+enum class SortOrder(val label: String) { NUMBER("Nummer"), DATE("Neueste") }
 
 fun filterEpisodes(all: List<EpisodeProgress>, query: String, filter: StatusFilter, sort: SortOrder): List<EpisodeProgress> {
     val q = query.trim()

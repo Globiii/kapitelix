@@ -34,19 +34,19 @@ fun ReviewScreen(vm: ReviewViewModel, onBack: () -> Unit) {
     val rows by vm.rows.collectAsStateWithLifecycle(emptyList())
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
-        topBar = { TopAppBar(title = { Text("Needs review") }, navigationIcon = { IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } }) },
+        topBar = { TopAppBar(title = { Text("Zu prüfen") }, navigationIcon = { IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Zurück") } }) },
     ) { pad ->
-        if (rows.isEmpty()) Text("Nothing to review.", Modifier.padding(pad).padding(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (rows.isEmpty()) Text("Nichts zu prüfen.", Modifier.padding(pad).padding(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             items(rows, key = { it.item.id }) { r ->
                 Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow) {
                     Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("Played: ${r.item.playedTitle}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Text("Best guess: ${r.episodeNumber?.let { "#$it " }.orEmpty()}${r.episodeTitle} · ${r.partTitle}", style = MaterialTheme.typography.titleSmall)
-                        Text("Confidence ${(r.item.confidence * 100).toInt()}% · not ticked", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                        Text("Gespielt: ${r.item.playedTitle}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("Vermutlich: ${r.episodeNumber?.let { "#$it " }.orEmpty()}${r.episodeTitle} · ${r.partTitle}", style = MaterialTheme.typography.titleSmall)
+                        Text("Sicherheit ${(r.item.confidence * 100).toInt()} % · nicht abgehakt", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
-                            Button({ vm.confirm(r) }) { Text("Yes, tick it") }
-                            OutlinedButton({ vm.reject(r) }) { Text("No") }
+                            Button({ vm.confirm(r) }) { Text("Ja, abhaken") }
+                            OutlinedButton({ vm.reject(r) }) { Text("Nein") }
                         }
                     }
                 }

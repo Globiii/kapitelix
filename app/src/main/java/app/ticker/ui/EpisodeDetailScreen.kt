@@ -47,7 +47,7 @@ fun EpisodeDetailScreen(vm: DetailViewModel, onBack: () -> Unit) {
 
     Scaffold(topBar = {
         TopAppBar(
-            title = {}, navigationIcon = { IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } },
+            title = {}, navigationIcon = { IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Zurück") } },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = c.background),
         )
     }) { pad ->
@@ -55,10 +55,10 @@ fun EpisodeDetailScreen(vm: DetailViewModel, onBack: () -> Unit) {
             item {
                 Column(Modifier.padding(horizontal = 20.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     episode?.let { e ->
-                        e.number?.let { Text("Episode $it", style = MaterialTheme.typography.labelLarge, color = c.primary) }
+                        e.number?.let { Text("Folge $it", style = MaterialTheme.typography.labelLarge, color = c.primary) }
                         Text(e.title, style = MaterialTheme.typography.headlineMedium)
                         Text(
-                            listOfNotNull(e.releaseDate?.take(4), "${parts.size} parts", formatDuration(parts.sumOf { it.durationMs })).joinToString(" · "),
+                            listOfNotNull(e.releaseDate?.take(4), "${parts.size} Teile", formatDuration(parts.sumOf { it.durationMs })).joinToString(" · "),
                             style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant,
                         )
                     }
@@ -68,12 +68,12 @@ fun EpisodeDetailScreen(vm: DetailViewModel, onBack: () -> Unit) {
                         color = if (done == parts.size && parts.isNotEmpty()) c.tertiary else c.primary,
                         trackColor = c.surfaceContainerHigh, drawStopIndicator = {},
                     )
-                    Text("$done of ${parts.size} parts heard", style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
+                    Text("$done von ${parts.size} Teilen gehört", style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilledTonalButton(vm::markAll, enabled = done < parts.size) { Text("Mark all heard") }
-                        OutlinedButton({ confirmReset = true }, enabled = done > 0) { Text("Reset") }
+                        FilledTonalButton(vm::markAll, enabled = done < parts.size) { Text("Alle gehört") }
+                        OutlinedButton({ confirmReset = true }, enabled = done > 0) { Text("Zurücksetzen") }
                     }
-                    Text("Tip: long-press a part to mark everything up to it.", style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
+                    Text("Tipp: Einen Teil lange drücken, um alles bis dahin zu markieren.", style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
                 }
                 Spacer(Modifier.height(8.dp))
             }
@@ -100,9 +100,9 @@ fun EpisodeDetailScreen(vm: DetailViewModel, onBack: () -> Unit) {
     }
     if (confirmReset) AlertDialog(
         onDismissRequest = { confirmReset = false },
-        title = { Text("Reset episode?") },
-        text = { Text("All parts of this episode will be marked as not heard.") },
-        confirmButton = { TextButton({ confirmReset = false; vm.reset() }) { Text("Reset") } },
-        dismissButton = { TextButton({ confirmReset = false }) { Text("Cancel") } },
+        title = { Text("Folge zurücksetzen?") },
+        text = { Text("Alle Teile dieser Folge werden als nicht gehört markiert.") },
+        confirmButton = { TextButton({ confirmReset = false; vm.reset() }) { Text("Zurücksetzen") } },
+        dismissButton = { TextButton({ confirmReset = false }) { Text("Abbrechen") } },
     )
 }

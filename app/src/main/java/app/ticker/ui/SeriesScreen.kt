@@ -43,12 +43,12 @@ fun SeriesScreen(vm: SeriesViewModel, reviewCount: Int, onReview: () -> Unit, on
         containerColor = c.background,
         topBar = {
             LargeTopAppBar(
-                title = { Text("Audiobooks") },
+                title = { Text("Hörspiele") },
                 actions = {
                     if (reviewCount > 0) IconButton(onReview) {
-                        BadgedBox(badge = { Badge { Text("$reviewCount") } }) { Icon(Icons.Default.Notifications, "Needs review") }
+                        BadgedBox(badge = { Badge { Text("$reviewCount") } }) { Icon(Icons.Default.Notifications, "Zu prüfen") }
                     }
-                    IconButton(onSettings) { Icon(Icons.Default.Settings, "Settings") }
+                    IconButton(onSettings) { Icon(Icons.Default.Settings, "Einstellungen") }
                 },
                 colors = TopAppBarDefaults.largeTopAppBarColors(containerColor = c.background),
             )
@@ -68,7 +68,7 @@ fun SeriesScreen(vm: SeriesViewModel, reviewCount: Int, onReview: () -> Unit, on
                             progress = { if (s.totalParts == 0) 0f else s.listenedParts.toFloat() / s.totalParts }, Modifier.fillMaxWidth().height(8.dp),
                             color = c.primary, trackColor = c.onPrimaryContainer.copy(alpha = 0.12f), drawStopIndicator = {},
                         )
-                        Text("${s.completed} of ${s.episodes} episodes completed · ${s.listenedParts} heard", style = MaterialTheme.typography.bodyMedium)
+                        Text("${s.completed} von ${s.episodes} Folgen abgeschlossen · ${s.listenedParts} gehört", style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             }

@@ -78,13 +78,13 @@ fun EpisodeListScreen(vm: ListViewModel, onBack: () -> Unit, onOpen: (Long) -> U
             val pool = state?.unheardIds.orEmpty()
             if (pool.isNotEmpty()) ExtendedFloatingActionButton(
                 onClick = { onOpen(pool.random()) },
-                icon = { Icon(Icons.Default.Refresh, null) }, text = { Text("Random episode") },
+                icon = { Icon(Icons.Default.Refresh, null) }, text = { Text("Zufällige Folge") },
             )
         },
         topBar = {
             LargeTopAppBar(
                 title = { Text(title) },
-                navigationIcon = { IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } },
+                navigationIcon = { IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Zurück") } },
                 scrollBehavior = scroll,
                 colors = TopAppBarDefaults.largeTopAppBarColors(containerColor = c.background, scrolledContainerColor = c.surfaceContainer),
             )
@@ -103,9 +103,9 @@ fun EpisodeListScreen(vm: ListViewModel, onBack: () -> Unit, onOpen: (Long) -> U
             item {
                 OutlinedTextField(
                     value = q, onValueChange = { q = it; vm.query.value = it }, singleLine = true,
-                    placeholder = { Text("Search number or title") },
+                    placeholder = { Text("Nummer oder Titel suchen") },
                     leadingIcon = { Icon(Icons.Default.Search, null) },
-                    trailingIcon = { if (q.isNotEmpty()) IconButton({ q = ""; vm.query.value = "" }) { Icon(Icons.Default.Clear, "Clear") } },
+                    trailingIcon = { if (q.isNotEmpty()) IconButton({ q = ""; vm.query.value = "" }) { Icon(Icons.Default.Clear, "Leeren") } },
                     shape = RoundedCornerShape(28.dp), modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -120,8 +120,8 @@ fun EpisodeListScreen(vm: ListViewModel, onBack: () -> Unit, onOpen: (Long) -> U
                 Column(Modifier.fillMaxWidth().padding(vertical = 48.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(Icons.Default.Search, null, Modifier.size(40.dp), tint = c.onSurfaceVariant)
                     Spacer(Modifier.height(8.dp))
-                    Text(if (filter == StatusFilter.IN_PROGRESS && q.isEmpty()) "Nothing in progress yet" else "No episodes match", color = c.onSurfaceVariant)
-                    if (filter != StatusFilter.ALL) TextButton({ vm.filter.value = StatusFilter.ALL }) { Text("Show all episodes") }
+                    Text(if (filter == StatusFilter.IN_PROGRESS && q.isEmpty()) "Noch nichts angefangen" else "Keine Folgen gefunden", color = c.onSurfaceVariant)
+                    if (filter != StatusFilter.ALL) TextButton({ vm.filter.value = StatusFilter.ALL }) { Text("Alle Folgen anzeigen") }
                 }
             }
             items(s.items, key = { it.episode.id }) { EpisodeRow(it, Modifier.animateItem()) { onOpen(it.episode.id) } }
@@ -138,16 +138,16 @@ private fun StatsCard(s: ListState) {
     val fraction by animateFloatAsState(if (s.totalParts == 0) 0f else s.listenedParts.toFloat() / s.totalParts, label = "overall")
     Surface(shape = MaterialTheme.shapes.large, color = c.primaryContainer, contentColor = c.onPrimaryContainer) {
         Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Heard so far", style = MaterialTheme.typography.labelLarge)
+            Text("Bisher gehört", style = MaterialTheme.typography.labelLarge)
             Row(verticalAlignment = Alignment.Bottom) {
                 Text("${s.listenedParts}", style = MaterialTheme.typography.headlineLarge)
-                Text(" of ${s.totalParts} parts", Modifier.padding(bottom = 4.dp), style = MaterialTheme.typography.bodyLarge)
+                Text(" von ${s.totalParts} Teilen", Modifier.padding(bottom = 4.dp), style = MaterialTheme.typography.bodyLarge)
             }
             LinearProgressIndicator(
                 progress = { fraction }, Modifier.fillMaxWidth().height(8.dp).clip(CircleShape),
                 color = c.primary, trackColor = c.onPrimaryContainer.copy(alpha = 0.12f), drawStopIndicator = {},
             )
-            Text("${s.completedEpisodes} of ${s.totalEpisodes} episodes completed", style = MaterialTheme.typography.bodyMedium)
+            Text("${s.completedEpisodes} von ${s.totalEpisodes} Folgen abgeschlossen", style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
@@ -162,12 +162,12 @@ private fun EpisodeRow(p: EpisodeProgress, modifier: Modifier, onClick: () -> Un
             Column(Modifier.weight(1f)) {
                 Text(p.episode.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Text(
-                    listOfNotNull(year, if (p.status == EpisodeStatus.PARTIAL) "${p.listenedParts} of ${p.totalParts} parts" else "${p.totalParts} parts").joinToString(" · "),
+                    listOfNotNull(year, if (p.status == EpisodeStatus.PARTIAL) "${p.listenedParts} von ${p.totalParts} Teilen" else "${p.totalParts} Teile").joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant,
                 )
             }
             when (p.status) {
-                EpisodeStatus.COMPLETE -> Icon(Icons.Default.CheckCircle, "Completed", tint = c.tertiary)
+                EpisodeStatus.COMPLETE -> Icon(Icons.Default.CheckCircle, "Abgeschlossen", tint = c.tertiary)
                 EpisodeStatus.PARTIAL -> CircularProgressIndicator(
                     progress = { p.listenedParts.toFloat() / p.totalParts }, Modifier.size(26.dp), strokeWidth = 3.dp, trackColor = c.surfaceContainerHigh,
                 )

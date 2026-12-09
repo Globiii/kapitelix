@@ -14,10 +14,10 @@ other player app.
 - Search, filters (not started / in progress / completed), newest-first sorting, a random-episode button.
 - **Automatic tick-off** (optional): reads what is playing through Android's media sessions, ticks a part after you
   have listened to 70% of it (adjustable). Nothing leaves your phone.
-- Export and import your progress as a file. Light and dark theme.
+- Export and import your progress as a file. Light and dark theme. The app is in German.
 
 ## Install
-1. Download `kapitelix-1.0.0.apk` from the [latest release](../../releases/latest) and open it. Android asks you to
+1. Download `kapitelix-1.0.1.apk` from the [latest release](../../releases/latest) and open it. Android asks you to
    allow installs from this source.
 2. For automatic tick-off, open the app, follow the setup screen and turn on notification access. On Android 13 and
    newer, Android may grey the switch out for apps installed from outside the Play Store: open the app's info page, tap

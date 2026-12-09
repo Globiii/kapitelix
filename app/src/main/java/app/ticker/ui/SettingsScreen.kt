@@ -24,7 +24,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-enum class ThemeMode(val label: String) { SYSTEM("System"), LIGHT("Light"), DARK("Dark") }
+enum class ThemeMode(val label: String) { SYSTEM("System"), LIGHT("Hell"), DARK("Dunkel") }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -51,49 +51,49 @@ fun SettingsScreen(app: TickerApp, theme: ThemeMode, onTheme: (ThemeMode) -> Uni
 
     // Errors (bad file, newer schema, unreadable uri) are shown, never swallowed.
     fun run(block: suspend () -> String) = scope.launch {
-        message = try { withContext(Dispatchers.IO) { block() } } catch (e: Exception) { "Failed: ${e.message}" }
+        message = try { withContext(Dispatchers.IO) { block() } } catch (e: Exception) { "Fehlgeschlagen: ${e.message}" }
     }
 
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) run {
             val text = app.backup.export()
             ctx.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(text.toByteArray()) }
-            "Backup saved."
+            "Sicherung gespeichert."
         }
     }
     val import = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) run {
             val r = app.backup.import(ctx.contentResolver.openInputStream(uri)!!.use { it.readBytes().toString(Charsets.UTF_8) })
-            "Restored ${r.restored} parts" + if (r.skipped > 0) ", skipped ${r.skipped} not in the catalog." else "."
+            "${r.restored} Teile wiederhergestellt" + if (r.skipped > 0) ", ${r.skipped} übersprungen (nicht im Katalog)." else "."
         }
     }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
-        topBar = { TopAppBar(title = { Text("Settings") }, navigationIcon = { IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } }) },
+        topBar = { TopAppBar(title = { Text("Einstellungen") }, navigationIcon = { IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Zurück") } }) },
     ) { pad ->
         Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-            SectionCard("Theme") {
+            SectionCard("Design") {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     ThemeMode.entries.forEach { FilterChip(theme == it, { onTheme(it) }, { Text(it.label) }) }
                 }
             }
-            SectionCard("Auto-tracking (beta)") {
+            SectionCard("Automatisches Abhaken (Beta)") {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Notification access", Modifier.weight(1f))
+                    Text("Zugriff auf Benachrichtigungen", Modifier.weight(1f))
                     StatusPill(listenerOn)
                 }
-                OutlinedButton({ ctx.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }) { Text("Open notification access settings") }
+                OutlinedButton({ ctx.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }) { Text("Benachrichtigungszugriff öffnen") }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Tick parts automatically", Modifier.weight(1f))
+                    Text("Teile automatisch abhaken", Modifier.weight(1f))
                     Switch(autoTrack, { autoTrack = it; ui.edit().putBoolean("autoTrack", it).apply() })
                 }
-                Text("A part counts as listened after ${(threshold * 100).toInt()}% of its length", style = MaterialTheme.typography.bodyMedium)
+                Text("Ein Teil gilt nach ${(threshold * 100).toInt()} % seiner Länge als gehört", style = MaterialTheme.typography.bodyMedium)
                 Slider(threshold, { threshold = it }, valueRange = 0.5f..0.95f, onValueChangeFinished = { ui.edit().putFloat("threshold", threshold).apply() })
-                TextButton(onSetup) { Text("Setup help (permission, battery)") }
+                TextButton(onSetup) { Text("Einrichtungshilfe (Berechtigung, Akku)") }
             }
-            SectionCard("Players that count") {
-                if (seen.isEmpty()) Text("Player apps show up here after they have played something while notification access is on.", style = MaterialTheme.typography.bodySmall)
+            SectionCard("Player, die zählen") {
+                if (seen.isEmpty()) Text("Player-Apps erscheinen hier, sobald sie etwas abgespielt haben, während der Benachrichtigungszugriff an ist.", style = MaterialTheme.typography.bodySmall)
                 seen.forEach { pkg ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(pkg !in blocked, { on ->
@@ -104,25 +104,25 @@ fun SettingsScreen(app: TickerApp, theme: ThemeMode, onTheme: (ThemeMode) -> Uni
                     }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Show detection log (for troubleshooting)", Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                    Text("Erkennungsprotokoll anzeigen (zur Fehlersuche)", Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                     Switch(showLog, { showLog = it; ui.edit().putBoolean("showLog", it).apply() })
                 }
-                if (showLog) Text(if (log.isEmpty()) "Nothing yet. Play something." else log.joinToString("\n"), style = MaterialTheme.typography.bodySmall)
+                if (showLog) Text(if (log.isEmpty()) "Noch nichts. Spiel etwas ab." else log.joinToString("\n"), style = MaterialTheme.typography.bodySmall)
             }
-            SectionCard("Progress backup") {
-                Text("Import adds the backup's ticks to your current progress; it never removes any.", style = MaterialTheme.typography.bodySmall)
+            SectionCard("Fortschritt sichern") {
+                Text("Beim Import werden die gesicherten Haken zu deinem Fortschritt hinzugefügt; es wird nie etwas entfernt.", style = MaterialTheme.typography.bodySmall)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button({ export.launch("ticker-backup.json") }) { Text("Export") }
-                    OutlinedButton({ import.launch(arrayOf("application/json", "*/*")) }) { Text("Import") }
+                    Button({ export.launch("ticker-backup.json") }) { Text("Exportieren") }
+                    OutlinedButton({ import.launch(arrayOf("application/json", "*/*")) }) { Text("Importieren") }
                 }
             }
-            SectionCard("Catalog") {
-                if (app.updatesEnabled) OutlinedButton({ app.updateCatalogNow(); message = "Checking for catalog updates…" }) { Text("Check for new episodes") }
-                else Text("Automatic updates are off: this build has no catalog URL.", style = MaterialTheme.typography.bodySmall)
+            SectionCard("Katalog") {
+                if (app.updatesEnabled) OutlinedButton({ app.updateCatalogNow(); message = "Suche nach Katalog-Updates …" }) { Text("Nach neuen Folgen suchen") }
+                else Text("Automatische Updates sind aus: Diese Version hat keine Katalog-URL.", style = MaterialTheme.typography.bodySmall)
             }
-            SectionCard("Danger zone") {
+            SectionCard("Achtung") {
                 OutlinedButton({ confirmReset = true }, colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error)) {
-                    Text("Reset all progress")
+                    Text("Gesamten Fortschritt zurücksetzen")
                 }
             }
             if (message.isNotEmpty()) Text(message, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = 4.dp))
@@ -130,9 +130,9 @@ fun SettingsScreen(app: TickerApp, theme: ThemeMode, onTheme: (ThemeMode) -> Uni
     }
     if (confirmReset) AlertDialog(
         onDismissRequest = { confirmReset = false },
-        title = { Text("Reset all progress?") },
-        text = { Text("Every part of every episode will be marked as not listened. Export a backup first if unsure.") },
-        confirmButton = { TextButton({ confirmReset = false; run { app.db.progressDao().resetAll(); "All progress reset." } }) { Text("Reset") } },
-        dismissButton = { TextButton({ confirmReset = false }) { Text("Cancel") } },
+        title = { Text("Gesamten Fortschritt zurücksetzen?") },
+        text = { Text("Alle Teile aller Folgen werden als nicht gehört markiert. Exportiere vorher eine Sicherung, wenn du unsicher bist.") },
+        confirmButton = { TextButton({ confirmReset = false; run { app.db.progressDao().resetAll(); "Fortschritt zurückgesetzt." } }) { Text("Zurücksetzen") } },
+        dismissButton = { TextButton({ confirmReset = false }) { Text("Abbrechen") } },
     )
 }
