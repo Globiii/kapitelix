@@ -32,7 +32,7 @@ Requires Android 8.0 or newer. The app itself is in German, so its labels are gi
 2. Android says it blocks installs from this source. Tap **Settings**, switch on **Allow from this source** for your
    browser (or file manager), and go back.
 3. Tap **Install**. If Google Play Protect shows "Unknown app" or "Blocked", tap **More details**, then
-   **Install anyway**. This happens because the app is not from the Play Store.
+   **Install anyway**. If there is no such button, see Troubleshooting below. This happens because the app is not from the Play Store.
 4. Tap **Open**.
 
 Optional: to check that the file is genuine, its signing certificate has this SHA-256 fingerprint
@@ -78,8 +78,11 @@ instead of being ticked silently.
 - *Nothing gets ticked:* check that notification access is on, that the battery setting is not restricted, and that
   your player shows a media notification while playing.
 - *"App not installed":* an older copy signed differently is installed. Uninstall it first (this deletes its progress).
-- *Install blocked by Play Protect:* tap **More details → Install anyway**, or switch off scanning once in
-  Play Store → profile → Play Protect.
+- *Play Protect says "App blocked to protect your device" and offers no "Install anyway":* Google blocks apps from
+  outside the Play Store that ask for notification access, and Kapitelix needs it for automatic tick-off. If you
+  accept the risk, you can switch off **Scan apps with Play Protect** (Play Store → profile icon → Play Protect →
+  gear icon), install, and switch it back on. Not every phone allows this. Alternative: install from a PC with
+  `adb install kapitelix-1.0.2.apk` (USB debugging on). The app contains no audio, ads or tracking; the code is open.
 
 ## Known limits
 - Automatic tick-off matches by series, episode, part title and length, because the catalog has no Spotify track ids.

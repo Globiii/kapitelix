@@ -32,7 +32,7 @@ Voraussetzung: Android 8.0 oder neuer.
 2. Android meldet, dass Installationen aus dieser Quelle blockiert sind. Tippe auf **Einstellungen**, aktiviere
    **Aus dieser Quelle zulassen** für deinen Browser (oder Dateimanager) und gehe zurück.
 3. Tippe auf **Installieren**. Zeigt Google Play Protect „Unbekannte App“ oder „Blockiert“, tippe auf
-   **Weitere Details** und dann auf **Trotzdem installieren**. Das passiert, weil die App nicht aus dem Play Store
+   **Weitere Details** und dann auf **Trotzdem installieren**. Gibt es diesen Knopf nicht, siehe Fehlerbehebung unten. Das passiert, weil die App nicht aus dem Play Store
    stammt.
 4. Tippe auf **Öffnen**.
 
@@ -82,8 +82,12 @@ Glockensymbol (**Zu prüfen**), statt stillschweigend abgehakt zu werden.
   und dein Player beim Abspielen eine Medien-Benachrichtigung zeigt.
 - *„App nicht installiert“:* Es ist eine anders signierte ältere Version installiert. Deinstalliere sie zuerst (das
   löscht ihren Fortschritt).
-- *Play Protect blockiert die Installation:* Tippe auf **Weitere Details → Trotzdem installieren** oder schalte das
-  Scannen einmalig im Play Store (Profil → Play Protect) aus.
+- *Play Protect meldet „App wurde blockiert, um dein Gerät zu schützen“ und bietet kein „Trotzdem installieren“ an:*
+  Google blockiert Apps von außerhalb des Play Stores, die Benachrichtigungszugriff verlangen, und Kapitelix braucht
+  ihn fürs automatische Abhaken. Wenn du das Risiko akzeptierst, kannst du **Apps mit Play Protect prüfen** ausschalten
+  (Play Store → Profilbild → Play Protect → Zahnrad), installieren und es danach wieder einschalten. Nicht jedes Handy
+  erlaubt das. Alternative: Installation vom PC mit `adb install kapitelix-1.0.2.apk` (USB-Debugging an). Die App
+  enthält kein Audio, keine Werbung und kein Tracking; der Code ist offen.
 
 ## Bekannte Einschränkungen
 - Das automatische Abhaken vergleicht Serie, Folge, Teiltitel und Länge, weil der Katalog keine Spotify-Track-IDs
