@@ -15,7 +15,7 @@ To build on another machine, copy the two files there and set `KAPITELIX_KEYSTOR
    (the SHA-256 should always be the same one).
 4. Name it `kapitelix-<version>.apk`, create a GitHub release with that file and short notes.
 
-    gh release create v1.0.1 kapitelix-1.0.1.apk --title "Kapitelix 1.0.1" --notes-file notes.md
+    gh release create v1.0.2 kapitelix-1.0.2.apk --title "Kapitelix 1.0.2" --notes-file notes.md
 
 ## Catalog
 New episodes: `python3 tools/catalog/build_catalog_mb.py --out app/src/main/assets/catalog.json`, rebuild, release.

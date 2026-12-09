@@ -17,8 +17,8 @@ android {
         resValue("string", "app_name", project.property("appName") as String)
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.0.2"
         // Static URL of a published catalog.json; empty disables background updates. Set with -PcatalogUrl=https://...
         buildConfigField("String", "CATALOG_URL", "\"${project.property("catalogUrl")}\"")
     }

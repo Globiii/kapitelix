@@ -24,7 +24,7 @@ Requires Android 8.0 or newer. The app itself is in German, so its labels are gi
 
 ### 1. Download the APK
 1. On your phone, open the [latest release](../../releases/latest).
-2. Under **Assets**, tap `kapitelix-1.0.1.apk`. If your browser warns that this type of file can be harmful, tap
+2. Under **Assets**, tap `kapitelix-1.0.2.apk`. If your browser warns that this type of file can be harmful, tap
    **Download anyway**: that warning appears for every APK.
 
 ### 2. Allow the install
@@ -36,7 +36,7 @@ Requires Android 8.0 or newer. The app itself is in German, so its labels are gi
 4. Tap **Open**.
 
 Optional: to check that the file is genuine, its signing certificate has this SHA-256 fingerprint
-(`apksigner verify --print-certs kapitelix-1.0.1.apk`):
+(`apksigner verify --print-certs kapitelix-1.0.2.apk`):
 
     a4a143b1f03c71c1df25008ab9edce20ae07849cb6dd3e3bed99be01af1aa1d3
 

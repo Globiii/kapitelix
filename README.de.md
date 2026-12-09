@@ -24,7 +24,7 @@ Voraussetzung: Android 8.0 oder neuer.
 
 ### 1. APK herunterladen
 1. Öffne auf deinem Handy die [neueste Version](../../releases/latest).
-2. Tippe unter **Assets** auf `kapitelix-1.0.1.apk`. Warnt dein Browser, dass dieser Dateityp schädlich sein könnte,
+2. Tippe unter **Assets** auf `kapitelix-1.0.2.apk`. Warnt dein Browser, dass dieser Dateityp schädlich sein könnte,
    tippe auf **Trotzdem herunterladen**. Diese Warnung erscheint bei jeder APK.
 
 ### 2. Installation erlauben
@@ -37,7 +37,7 @@ Voraussetzung: Android 8.0 oder neuer.
 4. Tippe auf **Öffnen**.
 
 Optional: Um zu prüfen, ob die Datei echt ist, hat ihr Signaturzertifikat diesen SHA-256-Fingerabdruck
-(`apksigner verify --print-certs kapitelix-1.0.1.apk`):
+(`apksigner verify --print-certs kapitelix-1.0.2.apk`):
 
     a4a143b1f03c71c1df25008ab9edce20ae07849cb6dd3e3bed99be01af1aa1d3
 
