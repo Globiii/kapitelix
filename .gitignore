@@ -6,3 +6,6 @@ local.properties
 # Spotify credentials must never be committed
 tools/catalog/.env
 tools/catalog/credentials*
+*.jks
+*.keystore
+keystore.properties

@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -16,14 +18,28 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0"
         // Static URL of a published catalog.json; empty disables background updates. Set with -PcatalogUrl=https://...
         buildConfigField("String", "CATALOG_URL", "\"${project.property("catalogUrl")}\"")
     }
 
+    // The signing key lives outside the repo: ~/.kapitelix/keystore.properties (or the file named by KAPITELIX_KEYSTORE). Without it the release build is unsigned.
+    val keystoreProps = Properties().apply {
+        val f = File(System.getenv("KAPITELIX_KEYSTORE") ?: "${System.getProperty("user.home")}/.kapitelix/keystore.properties")
+        if (f.exists()) f.inputStream().use { load(it) }
+    }
+    signingConfigs {
+        if (keystoreProps.isNotEmpty()) create("release") {
+            storeFile = file(keystoreProps.getProperty("storeFile"))
+            storePassword = keystoreProps.getProperty("storePassword")
+            keyAlias = keystoreProps.getProperty("keyAlias")
+            keyPassword = keystoreProps.getProperty("keyPassword")
+        }
+    }
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = false // shortcut: no R8 yet, the APK is bigger; turn on and test Room/serialization when size matters
+            signingConfig = signingConfigs.findByName("release")
         }
     }
     compileOptions {
